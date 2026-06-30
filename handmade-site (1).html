@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>دست‌ساز — گالری و بازار هنر دستی</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --cream:    #F5F0E8;
+    --sage:     #8A9E7F;
+    --moss:     #5C7053;
+    --earth:    #B5956A;
+    --clay:     #C4896A;
+    --linen:    #EDE7D9;
+    --charcoal: #2E2E2A;
+    --muted:    #7A7568;
+    --white:    #FDFCF8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Vazirmatn', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    direction: rtl;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(245,240,232,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(138,158,127,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2.5rem;
+    height: 64px;
+  }
+
+  .logo {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--moss);
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .logo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--earth); display: inline-block; }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .nav-links li { cursor: pointer; transition: color .2s; }
+  .nav-links li:hover { color: var(--moss); }
+  .nav-links li.active { color: var(--moss); border-bottom: 2px solid var(--earth); padding-bottom: 2px; }
+
+  .nav-actions {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+  }
+  .btn-outline {
+    border: 1.5px solid var(--sage);
+    background: transparent;
+    color: var(--moss);
+    padding: 0.4rem 1.1rem;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+  }
+  .btn-outline:hover { background: var(--sage); color: white; }
+  .btn-fill {
+    background: var(--moss);
+    color: white;
+    border: none;
+    padding: 0.4rem 1.1rem;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .btn-fill:hover { background: var(--earth); }
+
+  /* ─── HERO ─── */
+  .hero {
+    padding: 5rem 3rem 3.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(138,158,127,.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--earth);
+    background: rgba(181,149,106,.12);
+    padding: 0.3rem 1rem;
+    border-radius: 20px;
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--charcoal);
+    margin-bottom: 1rem;
+  }
+  .hero h1 span { color: var(--moss); }
+  .hero p {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 520px;
+    margin: 0 auto 2rem;
+    line-height: 1.8;
+  }
+  .hero-actions { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+  .hero-btn-main {
+    background: var(--moss);
+    color: white;
+    border: none;
+    padding: 0.8rem 2rem;
+    border-radius: 30px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background .2s, transform .15s;
+    box-shadow: 0 4px 18px rgba(92,112,83,.28);
+  }
+  .hero-btn-main:hover { background: var(--earth); transform: translateY(-2px); }
+  .hero-btn-sec {
+    background: transparent;
+    color: var(--moss);
+    border: 1.5px solid var(--sage);
+    padding: 0.8rem 2rem;
+    border-radius: 30px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .hero-btn-sec:hover { background: var(--linen); }
+
+  /* ─── FILTER TABS ─── */
+  .filter-bar {
+    display: flex;
+    gap: 0.6rem;
+    padding: 0.5rem 2.5rem 1.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .chip {
+    padding: 0.45rem 1.1rem;
+    border-radius: 20px;
+    border: 1.5px solid rgba(138,158,127,.35);
+    font-size: 0.82rem;
+    font-family: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    background: transparent;
+    color: var(--muted);
+    transition: all .2s;
+    white-space: nowrap;
+  }
+  .chip:hover, .chip.active {
+    background: var(--moss);
+    color: white;
+    border-color: var(--moss);
+  }
+
+  /* ─── MASONRY GRID ─── */
+  .section-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--charcoal);
+    padding: 0.5rem 2.5rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(138,158,127,.25);
+  }
+
+  .masonry {
+    columns: 5;
+    column-gap: 14px;
+    padding: 0 2.5rem 3rem;
+  }
+  @media (max-width: 1200px) { .masonry { columns: 4; } }
+  @media (max-width: 900px)  { .masonry { columns: 3; } }
+  @media (max-width: 600px)  { .masonry { columns: 2; } }
+
+  .card {
+    break-inside: avoid;
+    margin-bottom: 14px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--white);
+    cursor: pointer;
+    transition: transform .22s, box-shadow .22s;
+    position: relative;
+    box-shadow: 0 1px 4px rgba(0,0,0,.06);
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,.1); }
+
+  .card-img {
+    width: 100%;
+    display: block;
+    aspect-ratio: auto;
+    object-fit: cover;
+  }
+
+  /* placeholder images with patterns */
+  .card-placeholder {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-body {
+    padding: 0.7rem 0.85rem 0.85rem;
+  }
+  .card-category {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--earth);
+    margin-bottom: 0.3rem;
+  }
+  .card-title {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--charcoal);
+    margin-bottom: 0.25rem;
+    line-height: 1.4;
+  }
+  .card-price {
+    font-size: 0.82rem;
+    color: var(--moss);
+    font-weight: 700;
+  }
+  .card-price-old {
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-decoration: line-through;
+    margin-right: 0.4rem;
+  }
+  .card-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(92,112,83,.88);
+    color: white;
+    font-size: 0.65rem;
+    font-weight: 600;
+    padding: 0.25rem 0.6rem;
+    border-radius: 10px;
+    backdrop-filter: blur(4px);
+  }
+  .card-badge.used {
+    background: rgba(60,110,55,.88);
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 0.85rem 0.75rem;
+  }
+  .seller {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+  .seller-avatar {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: white;
+  }
+  .like-btn {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    border: none;
+    background: var(--linen);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    transition: background .15s;
+  }
+  .like-btn:hover { background: var(--clay); color: white; }
+
+  /* ─── SECTION: SECONDHAND ─── */
+  .section-banner {
+    margin: 1rem 2.5rem 2rem;
+    background: linear-gradient(135deg, var(--moss) 0%, #3e5438 100%);
+    border-radius: 20px;
+    padding: 2.5rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    color: white;
+    flex-wrap: wrap;
+  }
+  .banner-text h2 { font-size: 1.6rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .banner-text p { font-size: 0.9rem; opacity: 0.85; line-height: 1.7; max-width: 380px; }
+  .banner-icons { display: flex; gap: 1rem; font-size: 2.5rem; opacity: 0.5; }
+  .banner-btn {
+    background: white;
+    color: var(--moss);
+    border: none;
+    padding: 0.75rem 1.8rem;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+    margin-top: 1rem;
+    box-shadow: 0 4px 14px rgba(0,0,0,.2);
+  }
+  .banner-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.25); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--charcoal);
+    color: rgba(255,255,255,.65);
+    text-align: center;
+    padding: 2.5rem;
+    font-size: 0.82rem;
+    line-height: 2;
+  }
+  footer strong { color: white; }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .5s ease, transform .5s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* SVG patterns for cards */
+  .pat-origami { background: linear-gradient(135deg, #d4e8c8 0%, #b8d4a8 100%); }
+  .pat-candle  { background: linear-gradient(135deg, #f5e6d0 0%, #e8d0b0 100%); }
+  .pat-resin   { background: linear-gradient(135deg, #c8d8e8 0%, #a8b8d0 100%); }
+  .pat-vitray  { background: linear-gradient(135deg, #e0c8e0 0%, #c8a8c8 100%); }
+  .pat-clothes { background: linear-gradient(135deg, #e8e0d0 0%, #d0c8b8 100%); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <span class="logo-dot"></span>
+    دست‌آفرین
+  </div>
+  <ul class="nav-links">
+    <li class="active">خانه</li>
+    <li>آثار هنری</li>
+    <li>لباس و پوشاک</li>
+    <li>هنرمندان</li>
+    <li>درباره ما</li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-outline">ورود</button>
+    <button class="btn-fill">ثبت‌نام</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero reveal">
+  <span class="hero-tag">✦ هنر دست‌ساز ایرانی</span>
+  <h1>جایی برای <span>هنر</span> که<br/>با دست ساخته شده</h1>
+  <p>از اوریگامی ظریف تا شمع‌های معطر، رزین رنگارنگ و ویترای — آثار یکتایی که هیچ‌جای دیگری پیدا نمی‌کنی.</p>
+  <div class="hero-actions">
+    <button class="hero-btn-main">کشف آثار هنری</button>
+    <button class="hero-btn-sec">🌿 به چرخه سبز بپیوند</button>
+  </div>
+</section>
+
+<!-- FILTER CHIPS -->
+<div class="filter-bar">
+  <button class="chip active">همه</button>
+  <button class="chip">اوریگامی 🕊️</button>
+  <button class="chip">شمع 🕯️</button>
+  <button class="chip">رزین 💎</button>
+  <button class="chip">ویترای 🪟</button>
+  <button class="chip">لباس ✨</button>
+  <button class="chip">کیف و کفش</button>
+  <button class="chip">اکسسوری</button>
+</div>
+
+<!-- SECTION: ART -->
+<div class="section-title reveal">آثار هنری منتخب</div>
+
+<div class="masonry">
+
+  <!-- card 1 -->
+  <div class="card reveal">
+    <div class="card-placeholder pat-origami" style="height:200px;">
+      <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="50,10 90,80 50,60 10,80" fill="rgba(92,112,83,.35)"/>
+        <polygon points="50,10 50,60 10,80" fill="rgba(92,112,83,.55)"/>
+        <polygon points="50,10 90,80 50,60" fill="rgba(92,112,83,.2)"/>
+      </svg>
+    </div>
+    <span class="card-badge">هنر اصیل</span>
+    <div class="card-body">
+      <div class="card-category">اوریگامی</div>
+      <div class="card-title">قوی اوریگامی — سری بامبو</div>
+      <div><span class="card-price">۱۸۰,۰۰۰ تومان</span></div>
+    </div>
+    <div class="card-footer">
+      <div class="seller">
+        <div class="seller-avatar" style="background:var(--moss)">ن</div>
+        نازنین
+      </div>
+      <button class="like-btn">🤍</button>
+    </div>
+  </div>
+
+  <!-- card 2 -->
+  <div class="card reveal">
+    <div class="card-placeholder pat-candle" style="height:250px;">
+      <svg width="60" height="120" viewBox="0 0 60 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="15" y="30" width="30" height="80" rx="6" fill="rgba(196,137,106,.5)"/>
+        <rect x="19" y="34" width="22" height="72" rx="4" fill="rgba(245,230,208,.6)"/>
+        <line x1="30" y1="30" x2="30" y2="20" stroke="rgba(100,80,60,.6)" stroke-width="2"/>
+        <ellipse cx="30" cy="16" rx="5" ry="7" fill="rgba(240,190,80,.7)"/>
+        <ellipse cx="30" cy="16" rx="2" ry="4" fill="rgba(255,240,200,.9)"/>
+      </svg>
+    </div>
+    <span class="card-badge">محدود</span>
+    <div class="card-body">
+      <div class="card-category">شمع</div>
+      <div class="card-title">شمع معطر وانیل و دارچین — ظرف سرامیکی</div>
+      <div><span class="card-price">۲۴۰,۰۰۰ تومان</span></div>
+    </div>
+    <div class="card-footer">
+      <div class="seller">
+        <div class="seller-avatar" style="background:var(--earth)">ف</div>
+        فاطمه
+      </div>
+      <button class="like-btn">🤍</button>
+    </div>
+  </div>
+
+  <!-- card 3 -->
+  <div class="card reveal">
+    <div class="card-placeholder pat-resin" style="height:180px;">
+      <svg width="100" height="100" viewBox="0 0 100 100" fill="none">
+        <ellipse cx="50" cy="50" rx="38" ry="38" fill="rgba(130,160,200,.25)"/>
+        <ellipse cx="50" cy="50" rx="26" ry="26" fill="rgba(100,140,190,.35)"/>
+        <ellipse cx="40" cy="42" rx="8" ry="8" fill="rgba(200,220,240,.5)"/>
+        <ellipse cx="62" cy="60" rx="5" ry="5" fill="rgba(180,200,230,.4)"/>
+        <path d="M30,65 Q50,35 70,65" stroke="rgba(255,255,255,.5)" stroke-width="2" fill="none"/>
+      </svg>
+    </div>
+    <span class="card-badge">هنر اصیل</span>
+    <div class="card-body">
+      <div class="card-category">رزین</div>
+      <div class="card-title">جاکلیدی رزین اُشن — دریای آبی</div>
+      <div><span class="card-price">۹۵,۰۰۰ تومان</span></div>
+    </div>
+    <div class="card-footer">
+      <div class="seller">
+        <div class="seller-avatar" style="background:#6a8ea8">س</div>
+        سارا
+      </div>
+      <button class="like-btn">❤️</button>
+    </div>
+  </div>
+
+  <!-- card 4 -->
+  <div class="card reveal">
+    <div class="card-placeholder pat-vitray" style="height:290px;">
+      <svg width="100" height="140" viewBox="0 0 100 140" fill="none">
+        <rect x="10" y="10" width="80" height="120" rx="4" fill="rgba(200,168,200,.2)" stroke="rgba(150,100,150,.4)" stroke-width="2"/>
+        <line x1="50" y1="10" x2="50" y2="130" stroke="rgba(150,100,150,.5)" stroke-width="1.5"/>
+        <line x1="10" y1="70" x2="90" y2="70" stroke="rgba(150,100,150,.5)" stroke-width="1.5"/>
+        <rect x="12" y="12" width="36" height="56" rx="2" fill="rgba(180,220,180,.4)"/>
+        <rect x="52" y="12" width="36" height="56" rx="2" fill="rgba(220,180,180,.4)"/>
+        <rect x="12" y="72" width="36" height="56" rx="2" fill="rgba(180,200,240,.4)"/>
+        <rect x="52" y="72" width="36" height="56" rx="2" fill="rgba(240,220,160,.4)"/>
+      </svg>
+    </div>
+    <span class="card-badge">سفارشی</span>
+    <div class="card-body">
+      <div class="card-category">ویترای</div>
+      <div class="card-title">پنجره ویترای — طرح باغ ایرانی</div>
+      <div><span class="card-price">۸۵۰,۰۰۰ تومان</span></div>
+    </div>
+    <div class="card-footer">
+      <div class="seller">
+        <div class="seller-avatar" style="background:#8a6a9a">م</div>
+        مریم
+      </div>
+      <button class="like-btn">🤍</button>
+    </div>
+  </div>
+
+  <!-- card 5 -->
+  <div class="card reveal">
+    <div class="card-placeholder pat-origami" style="height:170px;">
+      <svg width="90" height="90" viewBox="0 0 90 90" fill="none">
+        <polygon points="45,5 85,75 45,55 5,75" fill="rgba(92,112,83,.3)"/>
+        <polygon points="45,5 5,75 45,55" fill="rgba(92,112,83,.5)"/>
+        <circle cx="45" cy="45" r="8" fill="rgba(92,112,83,.15)"/>
+      </svg>
+    </div>
+    <div class="card-body">
+      <div class="card-category">اوریگامی</div>
+      <div class="card-title">جعبه هدیه اوریگامی — ۵ تایی</div>
+      <div><span class="card-price">۱۲۰,۰۰۰ تومان</span></div>
+    </div>
+    <div class="card-footer">
+      <div class="seller">
+        <div class="seller-avatar" style="background:#7a9870">ز</div>
+        زهرا
+      </div>
+      <button class="like-btn">🤍</button>
+    </div>
+  </div>
+
+  <!-- card 6 -->
+  <div class="card reveal">
+    <div class="card-placeholder pat-resin" style="height:220px;">
+      <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+        <rect x="15" y="15" width="50" height="50" rx="12" fill="rgba(100,150,200,.25)"/>
+        <rect x="25" y="25" width="30" height="30" rx="8" fill="rgba(80,130,180,.3)"/>
+        <circle cx="40" cy="20" r="4" fill="rgba(200,220,240,.6)"/>
+        <path d="M20,55 Q40,35 60,55" stroke="rgba(255,255,255,.6)" stroke-width="1.5" fill="none"/>
+      </svg>
+    </div>
+    <div class="card-body">
+      <div class="card-category">رزین</div>
+      <div class="card-title">تابلو رزین لاکچری — ابستره طلایی</div>
+      <div><span class="card-price">۶۵۰,۰۰۰ تومان</span></div>
+    </div>
+    <div class="card-footer">
+      <div class="seller">
+        <div class="seller-avatar" style="background:#a8906a">ه</div>
+        هانیه
+      </div>
+      <button class="like-btn">🤍</button>
+    </div>
+  </div>
+
+  <!-- card 7 -->
+  <div class="card reveal">
+    <div class="card-placeholder pat-candle" style="height:200px;">
+      <svg width="80" height="100" viewBox="0 0 80 100" fill="none">
+        <rect x="20" y="25" width="40" height="65" rx="20" fill="rgba(196,137,106,.4)"/>
+        <rect x="26" y="31" width="28" height="55" rx="16" fill="rgba(245,230,208,.5)"/>
+        <line x1="40" y1="25" x2="40" y2="15" stroke="rgba(100,80,60,.5)" stroke-width="2"/>
+        <ellipse cx="40" cy="11" rx="4" ry="6" fill="rgba(240,190,80,.6)"/>
+      </svg>
+    </div>
+    <div class="card-body">
+      <div class="card-category">شمع</div>
+      <div class="card-title">شمع ستونی گل‌دار — اسطوخودوس</div>
+      <div><span class="card-price">۱۶۰,۰۰۰ تومان</span></div>
+    </div>
+    <div class="card-footer">
+      <div class="seller">
+        <div class="seller-avatar" style="background:#b08060">ل</div>
+        لیلا
+      </div>
+      <button class="like-btn">🤍</button>
+    </div>
+  </div>
+
+  <!-- card 8 -->
+  <div class="card reveal">
+    <div class="card-placeholder pat-vitray" style="height:160px;">
+      <svg width="90" height="70" viewBox="0 0 90 70" fill="none">
+        <ellipse cx="45" cy="35" rx="35" ry="28" fill="rgba(200,168,200,.2)" stroke="rgba(150,100,150,.4)" stroke-width="2"/>
+        <line x1="45" y1="7" x2="45" y2="63" stroke="rgba(150,100,150,.5)" stroke-width="1.5"/>
+        <line x1="10" y1="35" x2="80" y2="35" stroke="rgba(150,100,150,.5)" stroke-width="1.5"/>
+        <path d="M20,15 Q45,35 70,15" fill="rgba(200,230,200,.4)"/>
+        <path d="M20,55 Q45,35 70,55" fill="rgba(230,200,200,.4)"/>
+      </svg>
+    </div>
+    <div class="card-body">
+      <div class="card-category">ویترای</div>
+      <div class="card-title">آویز ویترای پروانه — رنگ‌های پاییزی</div>
+      <div><span class="card-price">۳۲۰,۰۰۰ تومان</span></div>
+    </div>
+    <div class="card-footer">
+      <div class="seller">
+        <div class="seller-avatar" style="background:#9a7aaa">ر</div>
+        رها
+      </div>
+      <button class="like-btn">🤍</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- SECONDHAND BANNER -->
+<div class="section-banner reveal">
+  <div class="banner-text">
+    <div style="display:inline-flex;align-items:center;gap:0.5rem;background:rgba(255,255,255,.15);border-radius:20px;padding:0.3rem 0.9rem;font-size:0.75rem;font-weight:600;letter-spacing:1px;margin-bottom:0.9rem;">
+      🌿 چرخه سبز
+    </div>
+    <h2>یک لباس، یک زندگی دوباره</h2>
+    <p>هر لباسی که دوباره پوشیده می‌شود، یعنی کمتر تولید، کمتر آب مصرفی، کمتر آسیب به زمین. اینجا مد پایدار واقعی است — نه ترند، بلکه مسئولیت.</p>
+    <div style="display:flex;gap:1.5rem;margin-top:0.9rem;margin-bottom:0.2rem;font-size:0.8rem;opacity:.85;flex-wrap:wrap;">
+      <span>♻️ کاهش ضایعات نساجی</span>
+      <span>💧 صرفه‌جویی در منابع آب</span>
+      <span>🌍 کربن‌گذاری کمتر</span>
+    </div>
+    <button class="banner-btn">به چرخه سبز بپیوند</button>
+  </div>
+  <div class="banner-icons">🌱 ♻️ 🌿 💚</div>
+</div>
+
+<!-- ECO STATS BAR -->
+<div class="reveal" style="margin: 0 2.5rem 2rem; background: var(--linen); border-radius: 16px; padding: 1.4rem 2rem; display:flex; gap:2rem; flex-wrap:wrap; justify-content:space-around; border: 1px solid rgba(138,158,127,.2);">
+  <div style="text-align:center;">
+    <div style="font-size:1.6rem;font-weight:700;color:var(--moss);">۲,۷۰۰</div>
+    <div style="font-size:0.75rem;color:var(--muted);margin-top:0.2rem;">لیتر آب برای هر تی‌شرت جدید</div>
+  </div>
+  <div style="text-align:center;">
+    <div style="font-size:1.6rem;font-weight:700;color:var(--moss);">۱۰×</div>
+    <div style="font-size:0.75rem;color:var(--muted);margin-top:0.2rem;">کاهش ردپای کربن با خرید دست‌دوم</div>
+  </div>
+  <div style="text-align:center;">
+    <div style="font-size:1.6rem;font-weight:700;color:var(--moss);">۹۲٪</div>
+    <div style="font-size:0.75rem;color:var(--muted);margin-top:0.2rem;">لباس‌های قابل استفاده دور انداخته می‌شوند</div>
+  </div>
+</div>
+
+<!-- SECTION: CLOTHES -->
+<div class="section-title reveal">🌿 لباس و پوشاک — چرخه سبز</div>
+
+<div class="masonry" style="padding-bottom: 3.5rem;">
+
+  <div class="card reveal">
+    <div class="card-placeholder pat-clothes" style="height:230px;">
+      <svg width="70" height="100" viewBox="0 0 70 100" fill="none">
+        <path d="M20,10 L10,30 L20,35 L20,90 L50,90 L50,35 L60,30 L50,10 Q40,20 35,20 Q30,20 20,10Z" fill="rgba(150,130,100,.3)" stroke="rgba(120,100,70,.4)" stroke-width="1.5"/>
+      </svg>
+    </div>
+    <span class="card-badge used">🌿 چرخه سبز</span>
+    <div class="card-body">
+      <div class="card-category">لباس زنانه — دست‌دوم</div>
+      <div class="card-title">پیراهن کتان رنگ خردلی — سایز M</div>
+      <div>
+        <span class="card-price-old">۴۵۰,۰۰۰</span>
+        <span class="card-price">۱۸۰,۰۰۰ تومان</span>
+      </div>
+      <div style="font-size:0.68rem;color:var(--moss);margin-top:0.3rem;">♻️ با خرید این لباس ۲,۷۰۰ لیتر آب صرفه‌جویی می‌شود</div>
+    </div>
+    <div class="card-footer">
+      <div class="seller">
+        <div class="seller-avatar" style="background:#a09080">ش</div>
+        شیرین
+      </div>
+      <button class="like-btn">🤍</button>
+    </div>
+  </div>
+
+  <div class="card reveal">
+    <div class="card-placeholder pat-clothes" style="height:190px;">
+      <svg width="80" height="100" viewBox="0 0 80 100" fill="none">
+        <path d="M25,5 L25,70 L55,70 L55,5 Q40,15 25,5Z" fill="rgba(140,120,90,.3)" stroke="rgba(100,80,60,.4)" stroke-width="1.5"/>
+        <line x1="25" y1="70" x2="15" y2="95" stroke="rgba(100,80,60,.3)" stroke-width="8" stroke-linecap="round"/>
+        <line x1="55" y1="70" x2="65" y2="95" stroke="rgba(100,80,60,.3)" stroke-width="8" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <span class="card-badge used">🌿 چرخه سبز</span>
+    <div class="card-body">
+      <div class="card-category">لباس مردانه — دست‌دوم</div>
+      <div class="card-title">شلوار پارچه‌ای کرم — سایز L</div>
+      <div>
+        <span class="card-price-old">۶۸۰,۰۰۰</span>
+        <span class="card-price">۲۵۰,۰۰۰ تومان</span>
+      </div>
+      <div style="font-size:0.68rem;color:var(--moss);margin-top:0.3rem;">🌍 یک قدم کوچک برای کره زمین</div>
+    </div>
+    <div class="card-footer">
+      <div class="seller">
+        <div class="seller-avatar" style="background:#8a8070">ع</div>
+        علی
+      </div>
+      <button class="like-btn">🤍</button>
+    </div>
+  </div>
+
+  <div class="card reveal">
+    <div class="card-placeholder pat-clothes" style="height:260px;">
+      <svg width="80" height="120" viewBox="0 0 80 120" fill="none">
+        <path d="M10,15 L5,40 L20,40 L20,110 L60,110 L60,40 L75,40 L70,15 L55,15 C55,30 40,35 25,15Z" fill="rgba(160,140,110,.3)" stroke="rgba(120,100,80,.4)" stroke-width="1.5"/>
+      </svg>
+    </div>
+    <span class="card-badge used">🌿 چرخه سبز</span>
+    <div class="card-body">
+      <div class="card-category">لباس زنانه — دست‌دوم</div>
+      <div class="card-title">بلوز کتان آبی روشن — برند ایرانی</div>
+      <div>
+        <span class="card-price-old">۳۸۰,۰۰۰</span>
+        <span class="card-price">۱۵۰,۰۰۰ تومان</span>
+      </div>
+      <div style="font-size:0.68rem;color:var(--moss);margin-top:0.3rem;">💚 مد پایدار، انتخاب آگاهانه</div>
+    </div>
+    <div class="card-footer">
+      <div class="seller">
+        <div class="seller-avatar" style="background:#7a8090">ن</div>
+        نیلوفر
+      </div>
+      <button class="like-btn">🤍</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <strong>دست‌آفرین</strong> — جایی برای هنر، خلاقیت و مبادله باکیفیت<br/>
+  © ۱۴۰۳ — تمام حقوق محفوظ است
+</footer>
+
+<script>
+  // Filter chips
+  document.querySelectorAll('.chip').forEach(c => {
+    c.addEventListener('click', () => {
+      document.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+      c.classList.add('active');
+    });
+  });
+
+  // Like toggle
+  document.querySelectorAll('.like-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      b.textContent = b.textContent === '🤍' ? '❤️' : '🤍';
+    });
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
